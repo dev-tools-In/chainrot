@@ -1,0 +1,57 @@
+{
+  "name": "chainrot",
+  "version": "0.1.0",
+  "description": "Find dead RPC URLs, closed testnets and retired Etherscan V1 API calls in your code.",
+  "license": "MIT",
+  "author": {
+    "name": "Vijay Misal",
+    "email": "misalvijay153@gmail.com",
+    "url": "https://github.com/vjymisal0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dev-tools-In/chainrot.git"
+  },
+  "homepage": "https://github.com/dev-tools-In/chainrot#readme",
+  "bugs": {
+    "url": "https://github.com/dev-tools-In/chainrot/issues"
+  },
+  "keywords": [
+    "ethereum",
+    "web3",
+    "blockchain",
+    "rpc",
+    "etherscan",
+    "etherscan-v2",
+    "testnet",
+    "goerli",
+    "hardhat",
+    "foundry",
+    "lint",
+    "cli",
+    "ci"
+  ],
+  "type": "commonjs",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "bin": {
+    "chainrot": "bin/chainrot.js"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "index.js",
+    "index.d.ts",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "funding": [
+    "https://github.com/sponsors/vjymisal0",
+    "https://buymeacoffee.com/vjymisal0"
+  ]
+}
