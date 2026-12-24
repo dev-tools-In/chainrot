@@ -1,6 +1,6 @@
 {
   "name": "chainrot",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Find dead RPC URLs, closed testnets and retired Etherscan V1 API calls in your code.",
   "license": "MIT",
   "author": {
