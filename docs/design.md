@@ -30,11 +30,12 @@ Testnets close and public APIs retire, but their URLs stay in code. The code sti
 | --- | --- |
 | `etherscan-v1`: Etherscan-family V1 API | error |
 | `retired-testnet`: a host that names a closed testnet | error for known providers, otherwise warning |
-| `retired-rpc`: a public RPC that was shut down, or now needs a key | error |
+| `retired-rpc`: a public RPC that was shut down | error |
+| `retired-rpc`: Ankr without a key. The key may be added elsewhere | warning |
 | `deprecated-rpc`: announced as closed, but some endpoints still answer | warning |
 | `live-check`: a public RPC did not answer (`--live` only) | warning |
 
-Errors become warnings in tests, examples, and Hardhat, Foundry or Truffle config. Verify tools may ignore old explorer URLs, and a dead network entry does nothing until it is selected.
+Errors become warnings for explorer website links and CSP lists, in tests, examples, docs and archives, and in Hardhat, Foundry or Truffle config. Verify tools may ignore old explorer URLs, and a dead network entry does nothing until it is selected.
 
 ## Safety
 

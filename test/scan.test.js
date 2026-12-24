@@ -33,10 +33,16 @@ test('closed testnets', () => {
   assert.deepEqual(rules("f('https://sepolia.infura.io/v3/')"), []);
 });
 
-test('Ankr without a key is an error, with a key it is fine', () => {
-  assert.deepEqual(rules("f('https://rpc.ankr.com/eth')"), ['error:retired-rpc']);
+test('Ankr without a key is a warning, with a key it is fine', () => {
+  assert.deepEqual(rules("f('https://rpc.ankr.com/eth')"), ['warning:retired-rpc']);
   assert.deepEqual(rules('f(`https://rpc.ankr.com/eth/${key}`)'), []);
   assert.deepEqual(rules("f('https://rpc.ankr.com/eth/' + key)"), []);
+});
+
+test('links to a closed explorer website and CSP lists are warnings', () => {
+  assert.deepEqual(rules("f('https://goerli.etherscan.io/tx/1')"), ['warning:retired-testnet']);
+  assert.deepEqual(rules("f('https://api-goerli.etherscan.io/api')"), ['error:retired-testnet']);
+  assert.deepEqual(rules("f('connect-src https://api.polygonscan.com')"), ['warning:etherscan-v1']);
 });
 
 test('Blast is a warning because parts of it still answer', () => {

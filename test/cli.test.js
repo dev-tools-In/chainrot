@@ -45,6 +45,11 @@ test('--json and --ignore', (t) => {
   assert.equal(report.errors, 1);
 });
 
+test('Foundry lib folders are skipped, other lib folders are not', (t) => {
+  assert.equal(run(t, { 'foundry.toml': '', 'lib/oz/a.js': DEAD }).status, 0);
+  assert.equal(run(t, { 'lib/oz/a.js': DEAD }).status, 1);
+});
+
 test('real .env files, node_modules and build output are not read', (t) => {
   const r = run(t, { '.env': 'A=https://polygon-rpc.com', '.env.local': 'A=https://polygon-rpc.com', 'node_modules/x/a.js': DEAD, 'dist/a.js': DEAD });
   assert.equal(r.status, 0);
