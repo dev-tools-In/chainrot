@@ -49,6 +49,7 @@ Errors become warnings in:
 - tests, examples, docs and archive folders
 - Hardhat, Foundry and Truffle config, because newer verify tools can ignore the old URLs
 - links to explorer websites, and content security policies
+- `blockExplorers.apiUrl` in viem chain objects, because many apps never call it
 
 ## Use it in CI
 

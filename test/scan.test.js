@@ -45,6 +45,11 @@ test('links to a closed explorer website and CSP lists are warnings', () => {
   assert.deepEqual(rules("f('connect-src https://api.polygonscan.com')"), ['warning:etherscan-v1']);
 });
 
+test('viem blockExplorers.apiUrl is a warning, any other apiUrl is an error', () => {
+  assert.deepEqual(rules("blockExplorers: {\n default: {\n  apiUrl: 'https://api.etherscan.io/api',"), ['warning:etherscan-v1']);
+  assert.deepEqual(rules("const c = { apiUrl: 'https://api.etherscan.io/api' }"), ['error:etherscan-v1']);
+});
+
 test('Blast is a warning because parts of it still answer', () => {
   assert.deepEqual(rules("f('https://eth-mainnet.public.blastapi.io')"), ['warning:deprecated-rpc']);
 });
@@ -61,6 +66,10 @@ test('hash comments in YAML, TOML and env templates', () => {
   assert.deepEqual(rules('# https://polygon-rpc.com\nurl: https://polygon-rpc.com # old', 'a.yml', 'hash'), ['error:retired-rpc']);
   assert.deepEqual(rules('a: 1 # https://polygon-rpc.com', 'a.yml', 'hash'), []);
   assert.deepEqual(rules('a: "x # https://polygon-rpc.com"', 'a.yml', 'hash'), ['error:retired-rpc']);
+});
+
+test('host names in YAML prose are not findings', () => {
+  assert.deepEqual(rules('description: |\n  Avoids polygon-rpc.com, which is closed', 'a.yml', 'hash'), []);
 });
 
 test('tool config, tests and examples give warnings', () => {

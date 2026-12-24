@@ -46,3 +46,16 @@ Errors become warnings for explorer website links and CSP lists, in tests, examp
 ## Release gate
 
 Run on the 116 repositories and open every error in a random sample of 30. Publish only if at least 90% are real and at least 10 repositories have a real error. If the sample leads to a rule change, draw a new sample.
+
+### Result, 2026-12-24
+
+Narrowly missed on accuracy, passed on reach.
+
+- 107 of 117 repositories were cloned in full. 50 of the 111 folders scanned, which include some partial clones, had at least one error. There were no crashes.
+- First sample: 26 of 30 errors were real. Three misses were viem `blockExplorers.apiUrl` fields that the app did not seem to call. They are now warnings.
+- Second sample, after that change: 26 of 30 (87%, the bar was 90%). The misses were prose in a YAML block (fixed afterwards), mock data in a shared constants file, an unused method in ethers, and an unused field in Hardhat Ignition.
+- In both samples, 59 of the 60 were dead URLs in code. The other misses are dead URLs that nothing seems to call.
+- "Real" means the URL is dead and the surrounding code can use it. It was judged by reading the code. None of these projects was run.
+- More than 10 repositories had a real error.
+
+No third sample was drawn, because repeating until one passes would prove nothing.
