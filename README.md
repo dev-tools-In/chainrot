@@ -7,7 +7,7 @@ Find dead RPC URLs, closed testnets and retired Etherscan V1 API calls in your c
 [![CI](https://github.com/dev-tools-In/chainrot/actions/workflows/ci.yml/badge.svg)](https://github.com/dev-tools-In/chainrot/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-[Source on GitHub](https://github.com/dev-tools-In/chainrot) · [Report an issue](https://github.com/dev-tools-In/chainrot/issues)
+[Website](https://chainrot.vijaymisal.tech) · [Source on GitHub](https://github.com/dev-tools-In/chainrot) · [Report an issue](https://github.com/dev-tools-In/chainrot/issues)
 
 Testnets close and public APIs retire, but their URLs stay in your code. Nothing warns you: the code compiles, and fails only when it runs.
 
@@ -42,7 +42,12 @@ No runtime dependencies. Works offline by default.
 | `deprecated-rpc` | warning | Blast API: closed, but some endpoints still answer |
 | `live-check` | warning | A public RPC did not answer. Only with `--live`. |
 
-It reads JavaScript, TypeScript, Vue, Svelte, JSON, YAML, TOML and env templates such as `.env.example`. Comments are skipped.
+It reads JavaScript, TypeScript, Vue, Svelte, JSON, YAML, TOML and env templates such as `.env.example`. Comments are skipped, also HTML comments in Vue and Svelte files.
+
+It does not open files over 1 MB, lock files, `.min.js`, `.d.ts` and source maps, or these folders: `node_modules`,
+`bower_components`, `vendor`, `dist`, `build`, `out`, `coverage`, `target`, `artifacts`, `cache`, `broadcast`, `deployments`,
+`typechain`, `typechain-types`, `generated`, `__generated__`, folders that start with a dot (except `.github`), and `lib` beside a
+`foundry.toml`.
 
 Errors become warnings in:
 
@@ -68,8 +73,8 @@ Errors become warnings in:
 | Option | What it does |
 | --- | --- |
 | `[folder]` | Folder to check. Default: the current folder. |
-| `--live` | Also send one `eth_chainId` request to each public RPC URL in the code |
-| `--ignore <path>` | Skip a file or folder. Can be repeated. |
+| `--live` | Also send an `eth_chainId` request to each public RPC URL in the code. It asks once more if there is no answer. |
+| `--ignore <path>` | Skip a file or folder, given relative to the checked folder. Can be repeated. |
 | `--strict` | Exit with `1` for warnings too |
 | `--json` | Print the report as JSON |
 

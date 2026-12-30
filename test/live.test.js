@@ -39,3 +39,9 @@ test('checkLive calls each URL once and never one with a key', async (t) => {
   assert.deepEqual(report.findings.map((f) => f.line), [1, 2]);
   assert.equal(report.tested, 1);
 });
+
+test('UUID and mixed-case keys are not sent', () => {
+  assert.equal(isPublicRpc('https://rpc.some-host.io/3f2a0000-0000-4000-8000-000000000000'), false);
+  assert.equal(isPublicRpc('https://rpc.some-host.io/aB3_dE6-gH9_jK2-mN5_pQ8'), false);
+  assert.equal(isPublicRpc('https://rpc.some-host.io/ethereum-sepolia-testnet-2'), true);
+});

@@ -89,3 +89,51 @@ test('keys are never printed', () => {
   const [f] = scanText("f('https://goerli.infura.io/v3/0123456789abcdef0123456789abcdef?x=secret')", 'src/a.ts');
   assert.equal(f.url, 'goerli.infura.io/v3/***');
 });
+
+test('a regex after return does not start a comment', () => {
+  assert.deepEqual(rules("const t = (u) => { return /\\/*$/.test(u) }\nf('https://polygon-rpc.com')"), ['error:retired-rpc']);
+  assert.deepEqual(rules("const t = (u) => { return /^https:\\/\\//.test(u) ? u : 'https://polygon-rpc.com' }"), ['error:retired-rpc']);
+  assert.deepEqual(rules('const half = o.return / 2 // https://polygon-rpc.com'), []);
+});
+
+test('/* that never closes, as in JSX text, hides nothing', () => {
+  assert.deepEqual(rules("<p>Use image/* files</p>\nf('https://polygon-rpc.com')", 'src/a.tsx'), ['error:retired-rpc']);
+});
+
+test('HTML comments are skipped in Vue and Svelte files', () => {
+  const text = "<!--\n https://polygon-rpc.com -->\n<a href='https://polygon-rpc.com'/>";
+  assert.deepEqual(scanText(text, 'src/a.vue').map((f) => f.line), [3]);
+  assert.deepEqual(scanText(text, 'src/a.svelte').map((f) => f.line), [3]);
+});
+
+test('property names are not host names', () => {
+  assert.deepEqual(rules('const url = config.networks.goerli.url'), []);
+  assert.deepEqual(rules('f(chains.goerli.id, `${networks.goerli.rpc}`)'), []);
+  assert.deepEqual(rules("f('goerli.some-dapp.xyz')"), ['warning:retired-testnet']);
+  assert.deepEqual(rules("f('connect-src goerli.infura.io')"), ['warning:retired-testnet']);
+});
+
+test('keys with symbols are never printed', () => {
+  for (const key of ['abcdefgh12345678ab==', 'abcdefgh%2B12345678', 'abcdefgh~12345678~ab']) {
+    assert.equal(scanText(`f('https://goerli.infura.io/v3/${key}')`, 'src/a.ts')[0].url, 'goerli.infura.io/v3/***');
+  }
+  assert.equal(scanText('f(`https://goerli.infura.io/v3/${INFURA_PROJECT_ID}`)', 'src/a.ts')[0].url, 'goerli.infura.io/v3/${INFURA_PROJECT_ID}');
+});
+
+test('text that is not a string is refused', () => {
+  for (const text of [undefined, null, 5, Buffer.from("'https://polygon-rpc.com'")]) {
+    assert.throws(() => scanText(text, 'src/a.ts'), /^TypeError: scanText needs the text as a string/);
+  }
+});
+
+test('long lines are checked in seconds', { timeout: 20_000 }, () => {
+  const start = Date.now();
+  const many = Array.from({ length: 20_000 }, (_, i) => `"https://goerli.infura.io/v3/a${i}"`).join();
+  assert.equal(scanText(many, 'a.json', 'json').length, 20_000);
+  assert.ok(Date.now() - start < 4000, 'many findings on one line');
+  for (const part of ['=/[', '\\"', '/*', '<!--']) {
+    const from = Date.now();
+    scanText(`polygon-rpc "${part.repeat(60_000)}`, 'a.vue');
+    assert.ok(Date.now() - from < 4000, part);
+  }
+});
